@@ -2,6 +2,7 @@ import {
   absoluteError, clips, countAtError, earlierWork, meanError, pageToFrame, study, wasteScope,
 } from './data'
 import { ExternalLink, Icon } from './uiComponents'
+import TrackExample from './TrackExample'
 
 function CountFigure() {
   return (
@@ -10,7 +11,8 @@ function CountFigure() {
         Count error by clip
         <ExternalLink href={wasteScope.counts} context="WasteScope">Count data</ExternalLink>
       </figcaption>
-      <p>Predicted − reference · {clips.length} held-out clips</p>
+      <p className="key-result">Mean absolute count error was <strong>{meanError.toFixed(2)} containers per clip</strong> across <span className="whitespace-nowrap">{clips.length} held-out clips.</span></p>
+      <p>Predicted − reference count · clips in source order</p>
       <div className="plot" aria-hidden="true">
         {clips.map(({ id, error }, index) => (
           <div key={id} className="position">
@@ -33,6 +35,11 @@ function CountFigure() {
         <span><b>{countAtError(0)}</b> exact</span>
         <span><b>{countAtError(1)}</b> off by one</span>
         <span><b>{countAtError(2)}</b> off by two</span>
+      </p>
+      <p className="finding">
+        On clip <strong>0124_1</strong>, WasteScope matched the reference count of five containers,
+        yet IDF1 was just <strong>9.84%</strong>. That’s why I measure identity tracking
+        separately from counting.
       </p>
     </figure>
   )
@@ -67,11 +74,10 @@ function VerificationFigure() {
 function WasteDetails() {
   return (
     <>
-      <p><b>Detection.</b> On 5,036 held-out StreetView-Waste images, YOLO26n reached
-        72.66% COCO box AP at IoU 0.50–0.95 and 92.21% macro F1.</p>
-      <p><b>Tracking.</b> I summed the absolute count errors and divided by the number
-        of clips ({absoluteError} ÷ {clips.length} ≈ {meanError.toFixed(4)}).
-        A correct count can hide identity switches. HOTA was 66.27% and IDF1 was 78.31%.</p>
+      <p><b>Detection.</b> YOLO26n reached 92.21% macro F1 on the StreetView-Waste test set.</p>
+      <p><b>Tracking.</b> I reconnect interrupted BoT-SORT tracks and filter out short tracks.
+        I divided the sum of absolute count errors ({absoluteError}) by the number of clips ({clips.length}).
+        Across the test set, HOTA was 66.27% and IDF1 was 78.31%.</p>
       <p><b>Overflow segmentation.</b> I fused full-image masks with masks from cropped regions.
         Validation mask AP rose from 27.75% to 36.50%. On the separate held-out test set,
         mask AP was 27.37%. The model still misses some overflows.</p>
@@ -88,38 +94,48 @@ function VerificationDetails() {
         SigLIP2 selects video segments and Grounding DINO helps locate objects for color checks.
         A verdict can be Match, Mismatch or Insufficient evidence. I also check that the cited
         page and video interval support it.</p>
-      <p>The public replay shows recorded predictions. Live uploads require access to a separate service.</p>
-      <section className="benchmark">
-        <h4>Separate benchmark · NExT-GQA</h4>
-        <p>I trained a QLoRA adapter on 1,000 questions for this video question-answering
-          benchmark only. With retrieval settings fixed, I tested 656 questions across
-          120 held-out videos.</p>
-        <p>Answer accuracy rose from 63.87% to 70.12%. Grounded QA rose from 27.59% to 31.10%.</p>
-        <ExternalLink href={pageToFrame.benchmark} context={pageToFrame.name}>Video benchmark</ExternalLink>
-      </section>
+      <p><b>Replay.</b> The public demo shows recorded predictions. Live uploads require access to a separate service.</p>
+      <p><b>NExT-GQA.</b> I trained the QLoRA adapter on 1,000 questions and used it only
+        for this video QA benchmark. Grounded QA rose from 27.59% to 31.10%.</p>
     </>
   )
 }
 
-function Project({ project, result, figure, children }) {
+function VideoBenchmark() {
+  return (
+    <section className="benchmark">
+      <h4>
+        <ExternalLink href={pageToFrame.benchmark} context={pageToFrame.name}>
+          Video QA benchmark · NExT-GQA
+        </ExternalLink>
+      </h4>
+      <p>With the same retrieved frames, QLoRA improved answer accuracy
+        from <strong>63.87% to 70.12%</strong> across 656 questions on <span className="whitespace-nowrap">120 held-out videos.</span></p>
+    </section>
+  )
+}
+
+function Project({ project, result, illustration, figure, benchmark, children }) {
   return (
     <article className="project paired" id={project.id} aria-label={project.name}>
       <div className="story">
         <h3><span className="eyebrow">{project.number}</span>{project.name}</h3>
         <p className="subject">{project.subject}</p>
         <p>{project.description}</p>
-        <p>{project.decision}</p>
+        {project.decision && <p>{project.decision}</p>}
         <p className="key-result">{result}</p>
         <div className="links">
           <ExternalLink href={project.code} context={project.name}>Code</ExternalLink>
           <ExternalLink href={project.demo} context={project.name}>{project.demoLabel}</ExternalLink>
           {project.reports && <ExternalLink href={project.reports} context={project.name}>Reports</ExternalLink>}
         </div>
+        {illustration}
       </div>
       {figure}
+      {benchmark}
       <details>
         <summary>Method and limitations <span className="sr-only">for {project.name}</span><Icon name="plus" /></summary>
-        {children}
+        <div className="methods">{children}</div>
       </details>
     </article>
   )
@@ -129,13 +145,13 @@ export default function Projects() {
   return (
     <section id="projects">
       <h2 className="section-title">Selected projects</h2>
-      <Project project={wasteScope} figure={<CountFigure />} result={
-        <>Mean absolute error was <strong>{meanError.toFixed(2)} containers per clip</strong>.</>
+      <Project project={wasteScope} illustration={<TrackExample />} figure={<CountFigure />} result={
+        <>YOLO26n reached <strong>72.66% COCO box AP</strong> at IoU 0.50–0.95 on <span className="whitespace-nowrap">5,036 held-out images.</span></>
       }>
         <WasteDetails />
       </Project>
-      <Project project={pageToFrame} figure={<VerificationFigure />} result={
-        <>The system returned <strong>Insufficient evidence</strong> in all {study.missing} cases where evidence was missing.</>
+      <Project project={pageToFrame} figure={<VerificationFigure />} benchmark={<VideoBenchmark />} result={
+        <>The system correctly abstained in <strong>all {study.missing} cases</strong> with missing evidence.</>
       }>
         <VerificationDetails />
       </Project>

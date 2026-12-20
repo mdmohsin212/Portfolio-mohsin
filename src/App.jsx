@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { Fragment, useLayoutEffect } from 'react'
 import { codingProfiles, education, identity, projects, skills } from './data'
 import { ExternalLink, Header, Icon } from './uiComponents'
 import RuleExample from './RuleExample'
@@ -14,7 +14,8 @@ function Intro() {
         <p className="statement">I build systems that track objects in video and check what a camera sees against written requirements.</p>
         <div className="meta">
           <span><Icon name="pin" />{identity.location}</span>
-          <ExternalLink href={identity.resume}><Icon name="document" />View resume</ExternalLink>
+          <ExternalLink href={identity.profiles.GitHub}>GitHub</ExternalLink>
+          <ExternalLink href={identity.profiles.LinkedIn}>LinkedIn</ExternalLink>
         </div>
         <nav className="project-index" aria-label="Project index">
           {projects.map(project => (
@@ -37,10 +38,17 @@ function Skills() {
     <section id="skills">
       <h2 className="section-title">Skills</h2>
       <dl>
-        {Object.entries(skills).map(([name, tools]) => (
+        {skills.map(([name, icon, tools]) => (
           <div key={name}>
-            <dt>{name}</dt>
-            <dd>{tools}</dd>
+            <dt><Icon name={icon} size={20} />{name}</dt>
+            <dd>
+              {tools.split(', ').map((tool, index) => (
+                <Fragment key={tool}>
+                  {index > 0 && ', '}
+                  <span className="whitespace-nowrap">{tool}</span>
+                </Fragment>
+              ))}
+            </dd>
           </div>
         ))}
       </dl>

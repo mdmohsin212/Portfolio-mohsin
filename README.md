@@ -31,6 +31,10 @@ Open [the preview](http://127.0.0.1:4173/). Vite writes static assets to `dist/`
 
 ## Assets
 
+`public/Md_Mohsin_Resume.pdf` is the original one-page resume. Replace it in place when updating the document. Vite serves it from the configured base path, and it will be publicly readable after deployment.
+
+`src/TrackExample.jsx` draws an original three-step illustration of track reconnection. The bin ID is illustrative. The adjacent count chart uses measured results.
+
 `public/parcel.webp` is a frame at 00:03 from the public [PageToFrame synthetic parcel clip](https://github.com/mdmohsin212/PageToFrame/blob/main/web/parcel.mp4), captured from the raw MP4 at 896 × 504. The site loads only the still. The rule example is illustrative and does not run inference.
 
 `public/preview.png` is a locally rendered 1200 × 630 share graphic using that still, the site typography and `public/favicon.svg`. Update the PNG and image alt text together if the design changes. The original `public/b.png` is unused.

@@ -4,7 +4,7 @@ export const identity = {
   specialty: 'Computer Vision & Multimodal Systems',
   location: 'Narayanganj, Bangladesh',
   email: 'siam.mohsin2005@gmail.com',
-  resume: 'https://drive.google.com/file/d/1-7BIFw_a2W-_scd9AXcuJfBP9MZvCO4N/view?usp=sharing',
+  resume: import.meta.env.BASE_URL + 'Md_Mohsin_Resume.pdf',
   profiles: {
     GitHub: 'https://github.com/mdmohsin212',
     LinkedIn: 'https://www.linkedin.com/in/mohsin416/',
@@ -45,8 +45,7 @@ export const wasteScope = {
   number: '01',
   name: 'WasteScope',
   subject: 'Urban waste monitoring',
-  description: 'A bin hidden briefly by a car can get counted twice. I built WasteScope to detect seven types of waste containers, count unique containers in street videos and segment overflowing waste.',
-  decision: 'I use YOLO26n for detection and BoT-SORT for tracking. I reconnect interrupted tracks and filter out short ones to reduce duplicate counts.',
+  description: 'I built WasteScope to count each container once in street videos, even when traffic blocks the view. It detects seven container types and segments overflowing waste.',
   code: wasteRepo,
   demo: 'https://mohsin416m--wastescope-web.us-east.modal.run/',
   demoLabel: 'Live demo',
@@ -59,8 +58,8 @@ export const pageToFrame = {
   number: '02',
   name: 'PageToFrame',
   subject: 'Document-guided video verification',
-  description: 'I built PageToFrame to check whether an object’s color or visible count in a short video meets a PDF requirement. Reviewers can read the cited rule on its page and play the relevant interval.',
-  decision: 'I keep the expected answer hidden from the video model. The document reader extracts the requirement, while the video observer gets a neutral question. I check both sources before comparing them.',
+  description: 'I built PageToFrame to check colors and object counts in short videos against PDF requirements. Reviewers can open the cited page and play the relevant interval.',
+  decision: 'The PDF reader extracts the expected value. I give the video model a neutral question so it never sees that answer. I check both sources before comparing them.',
   code: pageRepo,
   demo: 'https://mdmohsin212.github.io/PageToFrame/',
   demoLabel: 'Interactive replay',
@@ -115,14 +114,14 @@ export const earlierWork = [
   },
 ]
 
-export const skills = {
-  'Computer vision': 'OpenCV, YOLO26, BoT-SORT, object detection, multi-object tracking, instance segmentation',
-  'Multimodal AI': 'Qwen3-VL, SigLIP2, CLIP, Grounding DINO, image retrieval, video question answering',
-  'Machine learning': 'PyTorch, Hugging Face Transformers, scikit-learn, transfer learning, QLoRA',
-  Evaluation: 'COCO AP, F1, HOTA, IDF1, error analysis, latency benchmarking',
-  'Programming and data': 'Python, C++, C, NumPy, pandas, Matplotlib',
-  'Deployment and tools': 'FastAPI, Docker, Modal, ONNX Runtime, Git, pytest',
-}
+export const skills = [
+  ['Computer Vision', 'frame', 'OpenCV, YOLO26, BoT-SORT, object detection, multi-object tracking, instance segmentation'],
+  ['Multimodal AI', 'layers', 'Qwen3-VL, SigLIP2, CLIP, Grounding DINO, image retrieval, video question answering'],
+  ['Machine Learning', 'nodes', 'PyTorch, Hugging Face Transformers, scikit-learn, transfer learning, QLoRA'],
+  ['Evaluation', 'chart', 'COCO AP, F1, HOTA, IDF1, error analysis, latency benchmarking'],
+  ['Deployment and Tools', 'cube', 'FastAPI, Docker, Modal, ONNX Runtime, Git, pytest'],
+  ['Programming and Data', 'code', 'Python, C++, C, NumPy, pandas, Matplotlib'],
+]
 
 export const education = [
   {

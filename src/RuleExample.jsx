@@ -21,10 +21,10 @@ export default function RuleExample() {
       <div className="scene">
         <img src="/parcel.webp" width="896" height="504" fetchPriority="high"
           alt="Still from a synthetic clip of an orange box with white tape and a shipping label on a roller conveyor." />
-        <span>00:03 · Local example</span>
+        <span>00:03 · Sample frame</span>
       </div>
       <fieldset>
-        <legend className="sr-only">Choose the guide’s color requirement</legend>
+        <legend>Choose the PDF rule</legend>
         <div className="options">
           {rules.map(option => (
             <label key={option.label}>
