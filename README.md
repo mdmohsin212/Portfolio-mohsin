@@ -1,15 +1,36 @@
-# Md Mohsin - AI/ML Portfolio
+# Md Mohsin · AI/ML portfolio
 
-Personal portfolio showcasing production-oriented computer
-vision, multimodal AI, retrieval, and RAG projects.
+A static React and Vite site about computer vision and multimodal systems. It uses JavaScript, Tailwind CSS 3 through PostCSS, and a locally bundled Latin subset of Inter Variable. The page needs no backend, secrets or model service.
 
-## Tech Stack
+## Local development
 
-React, Vite, Tailwind CSS, Framer Motion,
-React Three Fiber, and Vercel.
+Use npm with Node.js 20.19+ on the 20.x line, or 22.12+.
 
-## Local Development
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
+```
+
+Run these checks and review the production build locally.
+
+```sh
+npm run lint
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open [the preview](http://127.0.0.1:4173/). Vite writes static assets to `dist/`. The existing Vercel configuration supports the single page. All sections use fragment links, including `#experience` for education.
+
+## Editing
+
+- `src/data.js` holds the identity, single resume URL, project links, example rules, evaluation rows, skills and education.
+- `src/App.jsx` contains the introduction, background and contact copy. `src/uiComponents.jsx` contains navigation, icons and external links.
+- `src/Projects.jsx` renders the case studies, figures and technical details. The signed count errors come from the local [WasteScope per-sequence report](https://github.com/mdmohsin212/WasteScope/blob/main/reports/tracking/T3_botsort/test/per_sequence.csv) rows in CSV order. Recheck the figure labels and scale if the evaluation changes.
+- `src/RuleExample.jsx` switches between three local explanations for the same observation. The [PageToFrame controlled cases](https://github.com/mdmohsin212/PageToFrame/tree/main/reports/joint) and [NExT-GQA results](https://github.com/mdmohsin212/PageToFrame/tree/main/reports/video) are separate studies.
+- `src/index.css` defines typography, layout, focus states and breakpoints. `index.html` holds metadata and absolute social URLs.
+
+## Assets
+
+`public/parcel.webp` is a frame at 00:03 from the public [PageToFrame synthetic parcel clip](https://github.com/mdmohsin212/PageToFrame/blob/main/web/parcel.mp4), captured from the raw MP4 at 896 × 504. The site loads only the still. The rule example is illustrative and does not run inference.
+
+`public/preview.png` is a locally rendered 1200 × 630 share graphic using that still, the site typography and `public/favicon.svg`. Update the PNG and image alt text together if the design changes. The original `public/b.png` is unused.
