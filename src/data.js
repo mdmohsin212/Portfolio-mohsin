@@ -106,12 +106,6 @@ export const earlierWork = [
     code: 'https://github.com/mdmohsin212/Visual-Product-Search',
     demo: 'https://mohsin416-visual-products.hf.space',
   },
-  {
-    name: 'Lawverse',
-    description: 'Retrieval-based legal document assistant',
-    code: 'https://github.com/mdmohsin212/Lawverse',
-    demo: 'https://mohsin416-lawverse.hf.space',
-  },
 ]
 
 export const skills = [

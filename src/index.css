@@ -253,7 +253,7 @@ dd, .background h3 + p { margin-top: 8px; }
 .degree h4 { margin-block: 6px; }
 .degree .eyebrow { text-transform: none; }
 .email { font-size: clamp(1.15rem, 2.4vw, 1.85rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
-footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: .9rem; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: .9rem; text-align: center; }
 
 @media (max-width: 1120px) {
   .paired { column-gap: 36px; }
