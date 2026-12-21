@@ -1,4 +1,3 @@
-// Fixed viewpoint. Only the van's position and the visible track change.
 function Street() {
   return (
     <>

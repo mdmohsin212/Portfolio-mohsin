@@ -144,7 +144,7 @@ function Project({ project, result, illustration, figure, benchmark, children })
 export default function Projects() {
   return (
     <section id="projects">
-      <h2 className="section-title">Selected projects</h2>
+      <h2 className="section-title">Projects</h2>
       <Project project={wasteScope} illustration={<TrackExample />} figure={<CountFigure />} result={
         <>YOLO26n reached <strong>72.66% COCO box AP</strong> at IoU 0.50–0.95 on <span className="whitespace-nowrap">5,036 held-out images.</span></>
       }>
