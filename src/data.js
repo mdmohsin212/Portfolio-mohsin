@@ -68,8 +68,6 @@ export const pageToFrame = {
 }
 
 export const projects = [wasteScope, pageToFrame]
-
-// Source: wasteScope.counts, in CSV order. Error is predicted minus reference.
 export const clips = [
   ['0009_1', 3, 3],
   ['0035_1', 1, 1],
