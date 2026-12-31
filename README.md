@@ -1,5 +1,8 @@
 # Md Mohsin · AI/ML portfolio
 
+
+**Live site:** [mohsin416.vercel.app](https://mohsin416.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mohsin416/) · [Email](mailto:siam.mohsin2005@gmail.com)
+
 A static React and Vite site about computer vision and multimodal systems. It uses JavaScript, Tailwind CSS 3 through PostCSS, and a locally bundled Latin subset of Inter Variable. The page needs no backend, secrets or model service.
 
 ## Local development
